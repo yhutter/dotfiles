@@ -2,7 +2,7 @@
     <h1>Dotfiles</h1>
     <img src="./assets/screenshot.png" alt="Screenshot"/>
 </div>
-This is a collection of my personal dotfiles along with some tweaks I did for my `EndeavourOS Linux Setup`. 
+This is a collection of my personal dotfiles. 
 
 ## Where to copy the files
 Copy the following directories into your `~/.config` folder:
@@ -11,37 +11,26 @@ Copy the following directories into your `~/.config` folder:
 * `kitty`
 
 Copy the `.bashrc` file in your `$HOME` folder.
-Copy the `Chicago95-Dune` folder into `~/.themes/`.
-Copy the `sddm/Chicago95-Dune` folder into `/usr/share/sddm/themes/`.
 
 ## Chicago95 Theme
 The general look and feel of my system comes from the `Chicago95` theme which can be found [here](https://github.com/grassmunk/chicago95). General instructions of how to set this theme up can be found [here](https://github.com/grassmunk/Chicago95/blob/master/INSTALL.md).
-I use a slightly modified version of the `Chicago95` Theme called `Chicago95-Dune` which can be found [here](https://github.com/A-Harmless-Fly/Chicago95-Dune).
-
-> :warning: You should run the default installation script of the original `Chicago95` theme first before copy over the `Chicago95-Dune` folder to the `~/.themes`directory.
 
 ## Useful Command Line Tools
 Here's a list of command line tools I use on a daily basis:
 * [bat](https://github.com/sharkdp/bat)
 * [zoxide](https://github.com/ajeetdsouza/zoxide)
 
-## Useful Software and Libraries
-* [raddebugger](https://github.com/EpicGames/raddebugger)
-* [gf2](https://github.com/nakst/gf)
-* [RenderDoc](https://renderdoc.org/)
-* [Raylib](https://www.raylib.com/)
-
 ## Wallpaper
-The wallpaper can be found [here](https://gruvbox-wallpapers.pages.dev/wallpapers/minimalistic/light/ALLqk82.jpg).
+The wallpaper can be bought [here](https://ko-fi.com/s/6664076e03) (please support the official artist!).
 
 ## Kitty
-I am using the `Jetbrains Mono Nerd Font`. In order to install it use the following command `pacman -S ttf-jetbrains-mono-nerd`. Other then that I am using the `Gruvbox Light` colorscheme:
-* [Gruvbox Colorscheme](https://github.com/wdomitrz/kitty_gruvbox_theme).
+I am using the `Jetbrains Mono Nerd Font`. In order to install it use the following command `pacman -S ttf-jetbrains-mono-nerd`. Other then that I am using the `Farout` colorscheme:
+* [Farout Colorscheme](https://github.com/thallada/farout.nvim/blob/main/extras/kitty/faroutnight.conf).
 
 ## Neovim
 For a general guide on getting started I highly recommend this video from [ThePrimeagen](https://www.youtube.com/watch?v=w7i4amO_zaE).
 In general I use the default `built-in package manager` from Neovim:
-* [Gruvbox Colorscheme](https://gitlab.com/motaz-shokry/gruvbox.nvim)
+* [Farout Colorscheme](https://github.com/thallada/farout.nvim)
 
 ## Get rid of Boot Selection
 * Edit the file `/efi/loader/loader.conf` and set the `timeout` to `0`:
@@ -81,12 +70,12 @@ By default `Endeavour OS` uses the `lightdm` login manager. It is recommended to
 Then we need to add a default config for `sddm` and also set `Chicago95` as our main theme:
 * Create a `sddm.conf.d` directory under `/etc` and navigate into it
 * Afterwards create a default config file with the following command `sddm --example-config > sddm.conf`
-* As a last step copy over the `sddm/Chicago95-Dune` folder to `/usr/share/sddm/themes`. Note that this is a version of the original `Chicago95` sddm theme where I tweaked some colors to better match the `Chicago95-Dune` theme. The original version can be found [here](https://github.com/grassmunk/Chicago95/tree/master/KDE/SDDM/Chicago95).
-* Finally set the theme to `Chicago95-Dune`. For this set the `Current` entry under the `[Theme]` section:
+* As a last step copy over the `Chicago95 SDDM Theme` folder to `/usr/share/sddm/themes`. The theme can be found [here](https://github.com/grassmunk/Chicago95/tree/master/KDE/SDDM/Chicago95).
+* Finally set the theme to `Chicago95`. For this set the `Current` entry under the `[Theme]` section:
 ```bash
 ...
 [Theme]
-Current=Chicago95-Dune
+Current=Chicago95
 ...
 ```
 * In case you want to test the theme first you can simply run the following command `sddm-greeter-qt6 --test-mode --theme <path_to-theme>`

@@ -5,9 +5,9 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 1.1.0"
     },
-    "gruvbox.nvim": {
-      "rev": "c14c475585494c592ef48064ad338424f15f8bad",
-      "src": "https://gitlab.com/motaz-shokry/gruvbox.nvim"
+    "farout.nvim": {
+      "rev": "ebfcb874c3ebdb86fff8f22de4ae0944c3fa2bbc",
+      "src": "https://github.com/thallada/farout.nvim"
     },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",

@@ -42,8 +42,8 @@ function drive_letter() {
     fi
 }
 
+
 export PS1='$(drive_letter):`msdos_pwd`> '
-eval "$(zoxide init bash)"
 
 echo 
 echo
@@ -51,4 +51,7 @@ echo "Microsoft(R) Windows 95"
 echo "   (C)Copyright Microsoft Corp 1981-1996."
 echo
 
+eval "$(zoxide init bash)"
+export DOTNET_ROOT=$HOME/.dotnet
+export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/Tools/JetBrains Rider-2026.3/bin:$PATH"
 
