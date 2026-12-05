@@ -1,57 +1,27 @@
-#
-# ~/.bashrc
-#
+# .bashrc
 
-# If not running interactively, don't do anything
-[[ $- != *i* ]] && return
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
 
-alias ls='ls --color=auto'
-alias grep='grep --color=auto'
-PS1='[\u@\h \W]\$ '
-# Emulate an MS-DOS prompt in your Linux shell.
-# Laszlo Szathmary (jabba.laci@gmail.com), 2011
-# Project home page:
-# https://ubuntuincident.wordpress.com/2011/02/08/emulate-the-ms-dos-prompt/
-#
-#
-# Modified by Soldier of Fortran
-#
-# Add to you ~/.bashrc file with: 'source ~/.themes/95/bashrc'
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
 
-function msdos_pwd
-{
-    local dir="`pwd`"
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
 
-    echo $dir | tr '/' '\\'
-}
-
-function drive_letter() {
-    # A: and B: are reserved for floppy drives, start at C:
-    defaultletter="C"
-    declare -A driveletters=(["1"]="C" ["2"]="D" ["3"]="E" ["4"]="F" ["5"]="G" ["6"]="H" ["7"]="I" ["8"]="J" ["9"]="K" ["10"]="L" ["11"]="M" ["12"]="N" ["13"]="O" ["14"]="P" ["15"]="Q" ["16"]="R" ["17"]="S" ["18"]="T" ["19"]="U" ["20"]="V" ["21"]="W" ["22"]="X" ["23"]="Y" ["24"]="Z")
-    devs=$(df -x tmpfs -x devtmpfs -x efivarfs --output=source | tail -n+2)
-    thisdev=$(df --output=source .|tail -n+2)
-    if [ -z $thisdev ]; then
-        echo "$defaultletter"
-        return
-    fi
-    drivenum=$(echo "$devs" | grep -Fn "$thisdev" - | cut -d: -f1)
-    if [[ -n $drivenum && -n "${driveletters[$drivenum]}" ]] ; then
-         echo "${driveletters[$drivenum]}"
-    else echo "$defaultletter"
-    fi
-}
-
-
-export PS1='$(drive_letter):`msdos_pwd`> '
-
-echo 
-echo
-echo "Microsoft(R) Windows 95"
-echo "   (C)Copyright Microsoft Corp 1981-1996."
-echo
+# User specific aliases and functions
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        if [ -f "$rc" ]; then
+            . "$rc"
+        fi
+    done
+fi
+unset rc
 
 eval "$(zoxide init bash)"
-export DOTNET_ROOT=$HOME/.dotnet
-export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/Tools/JetBrains Rider-2026.3/bin:$PATH"
-
