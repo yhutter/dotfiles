@@ -4,7 +4,10 @@
 </div>
 
 ## General
-This is a collection of my personal dotfiles. I am running `Linux Mint XFCE` with a custom version of the [Chicago95](https://github.com/grassmunk/chicago95) theme called [Chicago95-Dune](https://github.com/A-Harmless-Fly/Chicago95-Dune).
+This is a collection of my personal dotfiles. I am running `Xubuntu` with a custom version of the [Chicago95](https://github.com/grassmunk/chicago95) theme called [Chicago95-Dune](https://github.com/A-Harmless-Fly/Chicago95-Dune).
+
+## Icons
+For the Icons I use the `Win98SE` icon set which can be found [here](https://github.com/nestoris/Win98SE). Simply copy the `SE98` folder into `/usr/share/icons`.
 
 ## SDDM
 Linux Mint by default uses the `LightDM` Login Manager. In order to use the `SDDM` Login manager run the following command:
@@ -21,16 +24,18 @@ sudo apt install qml-module-qtquick-controls2
 With `SDDM` installed we need to generate a config file for it:
 * Create a `sddm.conf.d` directory under `/etc` and navigate into it
 * Afterwards create a default config file with the following command `sddm --example-config > sddm.conf`
+* Next we need to tell sddm that it should use the `sddm-greeter-qt6` instead of the `sddm-greeter`. We do this with the following command: `sudo ln -s /usr/bin/sddm-greeter-qt6 /usr/bin/sddm-greeter`.
 * As a last step copy over the `sddm/Chicago95-Dune` folder to `/usr/share/sddm/themes`. Note that this is a modified version of the original `Chicago95` sddm theme where I tweaked some colors to better match the `Chicago95-Dune` theme. The original version can be found [here](https://github.com/grassmunk/Chicago95/tree/master/KDE/SDDM/Chicago95).
 * Finally set the theme to `Chicago95-Dune`. For this set the `Current` entry under the `[Theme]` section:
 ```bash
 ...
 [Theme]
-Current=Chicago95-Dune
+Current=Chicago95-Dune # Set the actual theme
+InputMethod= # No Virtual Keyboard
 ...
 ```
 
-In order to test if everything has worked run the following command `sddm-greeter --test-mode --theme /usr/share/sddm/themes/Chicago95-Dune/`.
+In order to test if everything has worked run the following command `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/Chicago95-Dune/`.
 
 
 ## Plymouth
@@ -46,16 +51,16 @@ Linux Mint comes already with `plymouth` preinstalled. However we still need to 
 Copy the following directories into your `~/.config` folder:
 * `kitty`
 
-Copy the `.bashrc` and `.vimrc` file in your `$HOME` folder.
+Copy the `.bashrc`, `.vimrc` files as well as the `.vim` folder into your `$HOME` folder.
 Copy the `Chicago95-Dune` folder into `~/.themes/`.
 
 ## Wallpaper
 The wallpaper was a commission and created by the amazing [GoliathGastropod](https://bsky.app/profile/goliathgastropod.bsky.social). Please support the artist!
 
 ## Kitty
-I use the `Jetbrains Mono` font which can be installed with the following command `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/install_manual.sh)"`. The color scheme is custom.
+I use the `Jetbrains Mono` font which can be installed with the following command `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/install_manual.sh)"`. The color scheme is the `Farout` theme which is available [here](https://github.com/thallada/farout.nvim/tree/main/extras/kitty).
 
 
-## VIM
-I use a custom colorscheme which is applied when loading the `.vimrc` file.
+## Vim
+For Vim also the `Farout` theme is used. It is available [here](https://github.com/fcpg/vim-farout).
 
