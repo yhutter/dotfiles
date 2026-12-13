@@ -62,5 +62,5 @@ I use the `Jetbrains Mono` font which can be installed with the following comman
 
 
 ## Vim
-For Vim also the `Farout` theme is used. It is available [here](https://github.com/fcpg/vim-farout).
+For Vim I also the `Farout` theme is used. It is available [here](https://github.com/fcpg/vim-farout).
 
