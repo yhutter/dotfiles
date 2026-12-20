@@ -6,6 +6,12 @@
 ## General
 This is a collection of my personal dotfiles. I am running `Void Linux XFCE` with a custom version of the [Chicago95](https://github.com/grassmunk/chicago95) theme called [Chicago95-Dune](https://github.com/A-Harmless-Fly/Chicago95-Dune).
 
+## Installing Steam 
+Run the following command
+```bash
+sudo xbps-install -S void-repo-multilib void-repo-multilib-nonfree # Enable non-free repos
+sudo xbps-install -Sy steam libgcc-32bit libstdc++-32bit libdrm-32bit libglvnd-32bit mesa-dri-32bit mesa-vulkan-radeon # Install necessary packages
+```
 
 ## SDDM
 Void Linux by default uses the `LightDM` Login Manager. In order to use the `SDDM` Login manager run the following command:
