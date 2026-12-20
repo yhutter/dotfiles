@@ -92,7 +92,7 @@ Rectangle {
             Rectangle {
                 // Here we make another rectangle which is the logon 'window'
                 height: 144
-                width: 461
+                width: 500 
                 color: "#e3d398"
                 id: "greeter"
                 anchors.centerIn: parent
